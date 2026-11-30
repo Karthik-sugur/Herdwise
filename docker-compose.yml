@@ -1,0 +1,15 @@
+services:
+  milkcheck:
+    build: .
+    ports:
+      - "${APP_PORT:-8080}:${PORT:-8000}"
+    environment:
+      PORT: "${PORT:-8000}"
+      MILKCHECK_DB_PATH: "${MILKCHECK_DB_PATH:-/data/milkcheck.sqlite3}"
+      CARTESIA_API_KEY: "${CARTESIA_API_KEY:-}"
+    volumes:
+      - milkcheck-data:/data
+    restart: unless-stopped
+
+volumes:
+  milkcheck-data:

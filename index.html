@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f3">
+    <meta name="description" content="A voice-first dairy farm companion for milk, animal health, expenses, and follow-ups.">
+    <title>MilkCheck — Your farm, in one conversation</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="MilkCheck home">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span>milkcheck</span>
+        </a>
+
+        <div class="farm-switcher">
+          <span class="farm-avatar" aria-hidden="true">SK</span>
+          <span class="farm-copy"><strong>Veeresh's farm</strong><small>My dairy</small></span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </div>
+
+        <p class="nav-label">YOUR FARM</p>
+        <nav class="navigation" aria-label="Main navigation">
+          <a class="nav-item active" href="#overview"><span aria-hidden="true">⌂</span> Overview</a>
+          <a class="nav-item" href="#activity"><span aria-hidden="true">◷</span> Farm activity</a>
+          <a class="nav-item" href="#herd"><span aria-hidden="true">♧</span> My animals <span class="nav-count" id="animal-count">3</span></a>
+          <a class="nav-item" href="#follow-ups"><span aria-hidden="true">✓</span> Follow-ups <span class="nav-dot" id="follow-up-dot"></span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="memory-card">
+            <span class="memory-icon" aria-hidden="true">✦</span>
+            <strong>Your farm memory</strong>
+            <p>Every note helps MilkCheck connect the dots over time.</p>
+          </div>
+          <button class="reset-button" id="reset-data" type="button">↺ &nbsp;Reset demo data</button>
+          <div class="profile">
+            <span class="profile-avatar">V</span>
+            <span><strong>Veeresh SK</strong><small>Farmer</small></span>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">m</span> milkcheck</div>
+          <div class="breadcrumb"><span>My farm</span><span class="breadcrumb-divider">/</span><strong>Overview</strong></div>
+          <div class="topbar-right">
+            <span class="today-label" id="today-label"></span>
+            <span class="sync-status"><span class="sync-indicator"></span> <span id="sync-label">Saved on this device</span></span>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow" id="greeting">YOUR FARM AT A GLANCE</p>
+            <h1>Good morning, Veeresh <span class="wave" aria-hidden="true">✳</span></h1>
+            <p class="heading-subtitle">A little check-in goes a long way. What happened on your farm today?</p>
+          </div>
+          <button class="date-button" type="button" aria-label="Today"><span aria-hidden="true">▦</span> <span id="date-button-label"></span> <span aria-hidden="true">⌄</span></button>
+        </section>
+
+        <section class="voice-card" aria-labelledby="voice-title">
+          <div class="voice-copy">
+            <span class="voice-kicker"><span class="live-dot"></span> YOUR FARM, IN YOUR WORDS</span>
+            <h2 id="voice-title">Tell me what happened.</h2>
+            <p>Milk, feed, health, payments — just say it naturally.</p>
+            <div class="voice-controls">
+              <button class="speak-button" id="speak-button" type="button">
+                <span class="mic-icon" aria-hidden="true">●</span>
+                <span id="speak-label">Speak</span>
+              </button>
+              <label class="language-picker">
+                <span class="sr-only">Speech language</span>
+                <select id="language-select" aria-label="Speech language">
+                  <option value="en-IN">English (India)</option>
+                  <option value="hi-IN">हिन्दी</option>
+                  <option value="kn-IN">ಕನ್ನಡ</option>
+                </select>
+              </label>
+              <span class="voice-hint" id="voice-status">Tap to start talking</span>
+            </div>
+          </div>
+          <div class="voice-orb" aria-hidden="true">
+            <span class="orb-ring ring-one"></span><span class="orb-ring ring-two"></span>
+            <span class="soundwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="orb-sparkle">✦</span>
+          </div>
+          <div class="voice-bottom">
+            <form id="entry-form" class="entry-form">
+              <label class="sr-only" for="transcript-input">Say or type a farm update or question</label>
+              <span class="input-sparkle" aria-hidden="true">✧</span>
+              <input id="transcript-input" name="entry" autocomplete="off" placeholder="Try “Lakshmi gave five litres this morning...”">
+              <button type="submit" class="send-button" aria-label="Save or ask">↑</button>
+            </form>
+            <span class="privacy-note"><span aria-hidden="true">▣</span> <span id="storage-note">Your records stay on this device</span></span>
+          </div>
+        </section>
+
+        <section class="stat-grid" aria-label="Today's farm summary">
+          <article class="stat-card milk-stat">
+            <div class="stat-top"><span class="stat-icon milk-icon" aria-hidden="true">◒</span><span class="stat-caption">TODAY'S PRODUCTION</span><span class="trend-pill" id="milk-trend"></span></div>
+            <div class="stat-value"><span id="milk-total">0</span><small>litres</small></div>
+            <p class="stat-foot"><span id="milk-note"></span> <span class="stat-muted">across the herd</span></p>
+            <div class="mini-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="stat-card expense-stat">
+            <div class="stat-top"><span class="stat-icon expense-icon" aria-hidden="true">₹</span><span class="stat-caption">FEED & EXPENSES</span><span class="stat-period">TODAY</span></div>
+            <div class="stat-value"><small class="rupee">₹</small><span id="expense-total">0</span></div>
+            <p class="stat-foot"><span id="expense-note"></span> <span class="stat-muted">logged today</span></p>
+            <div class="expense-track"><span id="expense-progress"></span></div>
+          </article>
+          <article class="stat-card herd-stat">
+            <div class="stat-top"><span class="stat-icon herd-icon" aria-hidden="true">♧</span><span class="stat-caption">YOUR HERD</span><span class="stat-period">ACTIVE</span></div>
+            <div class="stat-value"><span id="herd-total">0</span><small>animals</small></div>
+            <p class="stat-foot"><span class="health-dot"></span><span id="health-note">All looking good</span></p>
+            <div class="animal-avatars" id="animal-avatars" aria-hidden="true"></div>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel activity-panel" id="activity">
+            <div class="panel-heading">
+              <div><h2>Recent activity</h2><p>Your farm, day by day</p></div>
+              <button class="text-button" id="view-all" type="button">View all <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="activity-list" id="activity-list"></div>
+            <div class="empty-state hidden" id="activity-empty">
+              <span aria-hidden="true">✧</span><strong>Your farm story starts here</strong>
+              <p>Speak a milk yield, expense, or animal update to add your first record.</p>
+            </div>
+          </section>
+
+          <div class="right-column">
+            <section class="panel followup-panel" id="follow-ups">
+              <div class="panel-heading compact-heading">
+                <div><h2>Worth following up</h2><p>Little things to keep an eye on</p></div>
+                <span class="followup-count" id="followup-count">0</span>
+              </div>
+              <div id="followup-list"></div>
+            </section>
+
+            <section class="panel herd-panel" id="herd">
+              <div class="panel-heading compact-heading">
+                <div><h2>Your animals</h2><p>A familiar face behind every number</p></div>
+                <button class="icon-button" id="add-animal" type="button" aria-label="Add animal">+</button>
+              </div>
+              <div class="herd-list" id="herd-list"></div>
+            </section>
+          </div>
+        </div>
+        <footer class="footer-note"><span class="footer-mark">m</span> A better picture of your farm, one conversation at a time.</footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
